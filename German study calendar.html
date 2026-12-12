@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>German study calendar</title>
+<meta name="claude:search" content="A German study planner for Goethe A1 and A2 exam preparation, running from December 2026 to March 2027. Pick a date to open a daily checklist of seven timed activities, with leftovers, a 24-chapter syllabus, a mistake bank and score tracking. Looks like a clean calendar-based course schedule.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f6f8;--card:#fff;--ink:#16213a;--mute:#5d6882;--line:#dde2ea;--a1:#0f8b8d;--a2:#7a4fd6;--ok:#2e9d5b;--miss:#d1344b;--gold:#f0b429;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1524;--card:#18203a;--ink:#edf0f7;--mute:#9aa6c2;--line:#2a3558;--a1:#38c3c5;--a2:#a98af0;--ok:#4cc784;--miss:#f06a7e;--on:#0f1524}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1524;--card:#18203a;--ink:#edf0f7;--mute:#9aa6c2;--line:#2a3558;--a1:#38c3c5;--a2:#a98af0;--ok:#4cc784;--miss:#f06a7e;--on:#0f1524}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+nav{display:flex;gap:4px;padding:14px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;overflow-x:auto}
+nav button{border:0;background:none;padding:8px 14px;border-radius:99px;font-weight:600;color:var(--mute);white-space:nowrap}
+nav button.on{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.05;margin:.2em 0 .3em;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:1.6em 0 .5em}
+.mute{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.hero{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:6px solid var(--a1)}
+.hero.a2{border-left-color:var(--a2)}
+.btn{border:0;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:600}
+.btn.alt{background:none;border:1px solid var(--line);color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.mh{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px}
+.mh h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow{text-align:center;font-size:.8rem;color:var(--mute);padding:4px 0}
+.cell{min-height:64px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cell.empty{visibility:hidden}
+.cell.free{opacity:.45;border-style:dashed}
+.cell b{font-size:.95rem}
+.cell small{font-size:.7rem;color:var(--mute)}
+.cell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--a1)}
+.cell.p2::after{background:var(--a2)}
+.cell.free::after{display:none}
+.cell.today{box-shadow:0 0 0 2px var(--gold)}
+.cell.done{background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.cell.missed{background:color-mix(in srgb,var(--miss) 14%,var(--card))}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute);margin-top:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.row .chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px;color:var(--on)}
+.row.done .chk{background:var(--ok);border-color:var(--ok)}
+.row.done .t{text-decoration:line-through;color:var(--mute)}
+.row .t{font-weight:600;flex:1}
+.row small{color:var(--mute);font-weight:400}
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.flash button{min-height:84px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:1.1rem;font-weight:600}
+.flash button.flip{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px;font:inherit}
+textarea{min-height:120px}
+input[type=date],input[type=number]{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:6px;font:inherit;width:90px}
+input[type=date]{width:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.big{font-size:2.3rem;font-weight:800;line-height:1}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--a1);color:var(--on)}
+.tag.a2{background:var(--a2)}
+.sc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (max-width:520px){.cell{min-height:54px;padding:4px}.cell small{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav id="nav"></nav><main id="app"></main></div>
+<script>
+var START=new Date(2026,11,12),N=110;
+var CH=[
+["Guten Tag!","Greetings, introductions, personal information, numbers, countries and languages","W-questions, statements, verbs, personal pronouns","Hallo=hello;Guten Morgen=good morning;Guten Tag=good day;Auf Wiedersehen=goodbye;Tschüss=bye;heißen=to be called;woher=from where;der Name,-n=name"],
+["Freunde, Kollegen und ich","Hobbies, weekdays, professions, work and working hours","Irregular verbs, ja/nein questions, definite articles, plurals, haben and sein","der Freund,-e=friend;der Kollege,-n=colleague;der Beruf,-e=profession;arbeiten=to work;das Hobby,-s=hobby;der Montag=Monday;haben=to have;sein=to be"],
+["In Hamburg","Places, buildings, transport, directions, months and seasons","Indefinite articles, kein, imperative with Sie, adjectives with sein","die Stadt,¨-e=city;der Bahnhof,¨-e=station;der Bus,-se=bus;die Straße,-n=street;links=left;rechts=right;geradeaus=straight ahead;der Frühling=spring"],
+["Guten Appetit!","Food, drinks, shopping and ordering meals","Accusative, verbs with accusative, mögen and möchten, sentence structure","das Brot,-e=bread;das Wasser=water;der Kaffee=coffee;der Apfel,¨-=apple;das Fleisch=meat;bestellen=to order;möchten=would like;die Rechnung,-en=bill"],
+["Alltag und Familie","Daily routines, telling the time, dates, family and appointments","Possessive articles, time expressions, müssen, können, wollen","die Familie,-n=family;die Mutter,¨-=mother;der Vater,¨-=father;aufstehen=to get up;die Uhr,-en=clock;der Termin,-e=appointment;müssen=must;können=can"],
+["Zeit mit Freunden","Free time, birthdays, invitations, events and celebrations","Ordinal numbers, separable verbs, accusative pronouns, für + accusative, past of haben and sein","die Party,-s=party;der Geburtstag,-e=birthday;einladen=to invite;feiern=to celebrate;das Geschenk,-e=gift;die Freizeit=free time;tanzen=to dance;gratulieren=to congratulate"],
+["Arbeitsalltag","Work routines, workplace conversations, directions and correspondence","und, oder, aber, dative articles, mit + dative, local prepositions","das Büro,-s=office;der Chef,-s=boss;die Firma,-en=company;die Pause,-n=break;der Brief,-e=letter;anrufen=to phone;die E-Mail,-s=email;der Arbeitsplatz,¨-e=workplace"],
+["Fit und gesund","Body parts, illness, medication, health advice and instructions","Imperatives, modal verbs sollen, müssen, (nicht) dürfen","der Kopf,¨-e=head;der Arm,-e=arm;das Bein,-e=leg;krank=ill;der Arzt,¨-e=doctor;das Fieber=fever;wehtun=to hurt;das Medikament,-e=medicine"],
+["Meine Wohnung","Rooms, furniture, colours, housing and describing a home","sein + adjective, prepositions + accusative, two-way prepositions with dative","die Wohnung,-en=flat;das Zimmer,-=room;die Küche,-n=kitchen;das Bad,¨-er=bathroom;der Tisch,-e=table;das Bett,-en=bed;der Schrank,¨-e=wardrobe;der Balkon,-e=balcony"],
+["Studium und Beruf","Jobs, education, applications, daily routines and past experiences","Perfekt, sentence brackets, past participles, regular and irregular verbs","studieren=to study;der Student,-en=student;die Prüfung,-en=exam;das Praktikum,-a=internship;der Lehrer,-=teacher;verdienen=to earn;die Stelle,-n=job;lernen=to learn"],
+["Die Jacke gefällt mir!","Clothes, shopping, compliments, asking for information","welcher, demonstratives, dative pronouns, verbs with dative","die Jacke,-n=jacket;der Schuh,-e=shoe;kaufen=to buy;teuer=expensive;billig=cheap;gefallen=to please;die Größe,-n=size;die Kasse,-n=till"],
+["Ab in den Urlaub!","Holidays, destinations, directions, weather and travel","Pronoun man, clauses with denn, question words, prepositions with dative","der Urlaub=holiday;das Hotel,-s=hotel;die Reise,-n=trip;das Meer,-e=sea;das Wetter=weather;der Koffer,-=suitcase;der Flughafen,¨=airport;die Sonne=sun"],
+["Und was machst du?","Introducing yourself and others, past experiences, plans, describing a restaurant","Genitive with names, Perfekt revision, weil clauses","das Restaurant,-s=restaurant;die Erfahrung,-en=experience;erzählen=to tell;die Idee,-n=idea;planen=to plan;die Einladung,-en=invitation;vorstellen=to introduce;weil=because"],
+["Nach der Schulzeit","School experiences, education, training and opinions about education","Modal verbs in Präteritum, possessive articles in dative","die Ausbildung,-en=training;das Abitur=school-leaving exam;das Fach,¨-er=subject;die Note,-n=grade;das Zeugnis,-se=report;bestehen=to pass;die Meinung,-en=opinion;der Unterricht=lessons"],
+["Immer online?","Media, films, advantages and disadvantages, comparisons, opinions","Comparative and superlative, als and wie, dass clauses","das Internet=internet;die Webseite,-n=website;herunterladen=to download;das Passwort,¨-er=password;die Nachricht,-en=message;die Sendung,-en=programme;der Film,-e=film;speichern=to save"],
+["Große und kleine Gefühle","Feelings, celebrations, invitations, congratulations, experiences","wenn clauses, reflexive verbs","sich freuen=to be pleased;sich ärgern=to be annoyed;traurig=sad;glücklich=happy;nervös=nervous;die Feier,-n=celebration;die Angst,¨-e=fear;lachen=to laugh"],
+["Leben in der Stadt","Cities, job interviews, banks, authorities, polite requests","Adjectives after definite articles, ohne + accusative, mit + dative, könnte","die Bank,-en=bank;das Rathaus,¨-er=town hall;die Bewerbung,-en=application;sich bewerben=to apply;der Vertrag,¨-e=contract;das Formular,-e=form;die Auskunft,¨-e=information;die Kreuzung,-en=junction"],
+["Arbeitswelten","Work, leisure, travel, professions, phone calls, work experience","Adjectives after indefinite articles, werden","der Mitarbeiter,-=staff member;das Gehalt,¨-er=salary;kündigen=to resign;der Kunde,-n=customer;das Team,-s=team;der Job,-s=job;organisieren=to organise;das Projekt,-e=project"],
+["Ganz schön mobil","Transport, directions, commuting, asking for information, describing a route","Indirect questions, local prepositions","das Verkehrsmittel,-=transport;die Verspätung,-en=delay;umsteigen=to change;die Haltestelle,-n=stop;der Fahrplan,¨-e=timetable;die Ampel,-n=traffic light;die Brücke,-n=bridge;der Weg,-e=way"],
+["Gelernt ist gelernt!","Learning, exams, advice, presentations, professional experience","sollte for advice, Was für ein(e)?","üben=to practise;wiederholen=to repeat;der Tipp,-s=tip;raten=to advise;schwierig=difficult;vorbereiten=to prepare;der Fehler,-=mistake;die Kenntnisse(Pl.)=knowledge"],
+["Sportlich, sportlich","Sports, interests, arrangements, suggestions, enthusiasm and disappointment","deshalb, trotzdem, verbs with dative and accusative","der Sport=sport;trainieren=to train;die Mannschaft,-en=team;gewinnen=to win;verlieren=to lose;der Verein,-e=club;der Vorschlag,¨-e=suggestion;schade=a pity"],
+["Zusammen leben","Housing, neighbours, complaints, apologies, pets, past events","Two-way prepositions, position and direction verbs, als and wenn clauses","der Nachbar,-n=neighbour;sich beschweren=to complain;der Vermieter,-=landlord;die Miete,-n=rent;sich entschuldigen=to apologise;die Katze,-n=cat;einziehen=to move in;streiten=to argue"],
+["Wie die Zeit vergeht!","Time, life stages, wishes, plans, advice, polite requests","Konjunktiv II, verbs with prepositions, W-questions with prepositions","der Wunsch,¨-e=wish;träumen=to dream;hoffen=to hope;das Ziel,-e=goal;früher=earlier;damals=back then;wahrscheinlich=probably;vergessen=to forget"],
+["Gute Unterhaltung!","Music, concerts, festivals, art, artists, picture descriptions","Indefinite pronouns, relative clauses in nominative and accusative","das Konzert,-e=concert;das Festival,-s=festival;der Künstler,-=artist;die Ausstellung,-en=exhibition;das Museum,-een=museum;die Band,-s=band;der Sänger,-=singer;malen=to paint"]];
+var NAMES=["Goethe vocabulary list","Kursbuch lesson","Arbeitsbuch exercises","Grammar practice","Audio and pronunciation","Goethe exam skill","Review and recall"],MINS=[15,30,20,15,10,15,5],SK=["Lesen","Hören","Schreiben","Sprechen"];
+var SL=[];(function(){var c=0,d=0,l=-1;for(var i=0;i<N;i++){if(i%7==6)SL.push({t:"rev",c:l});else if(c<24){SL.push({t:["learn","prac","test"][d],c:c,d:d});l=c;if(++d==3){d=0;c++}}else SL.push({t:"fin",c:l})}})();
+var PG=[8,18,28,44,54,64,80,90,100,116,126,136],PL=[38,74,110,146];
+var BK=["grüßen und verabschieden | sich und andere vorstellen | nach dem Befinden fragen | Zahlen bis 20 nennen | buchstabieren~Zahlen von 1–20 | Länder und Sprachen~Alphabet~E-Mail-Adresse schreiben und sagen",
+"über Hobbys sprechen | sich verabreden | Wochentage benennen | über Arbeit und Berufe sprechen | Zahlen ab 20 nennen~Hobbys | Wochentage | Zahlen ab 20 | Berufe~Satzmelodie: Fragen und Antworten~Artikel lernen",
+"Plätze und Gebäude benennen | Verkehrsmittel benennen | nach dem Weg fragen und einen Weg beschreiben | Jahreszeiten und Monate benennen~Plätze und Gebäude | Verkehrsmittel | Richtungen | Monate und Jahreszeiten~lange und kurze Vokale~Texte mit internationalen Wörtern verstehen",
+"einen Einkauf planen | Gespräche beim Einkauf führen | Gespräche beim Essen führen | über Vorlieben beim Essen sprechen~Mahlzeiten | Lebensmittel | Getränke | Geschäfte~Umlaute ä, ö, ü~Wörter ordnen und lernen | mit W-Fragen Texte verstehen",
+"die Uhrzeit verstehen und nennen | über Familie sprechen | sich verabreden | einen Termin telefonisch vereinbaren | sich für eine Verspätung entschuldigen~Tagesablauf | Uhrzeiten | Familie~r im Wort und am Wortende~ein Telefongespräch vorbereiten",
+"über Freizeit sprechen | das Datum nennen | über Geburtstage sprechen | eine Einladung verstehen und schreiben | Essen und Getränke bestellen und bezahlen~Ordinalzahlen | Freizeitaktivitäten | Essen und Getränke | Veranstaltungen~ei, eu, au~beim Lesen und Hören wichtige Informationen verstehen",
+"einen Blogbeitrag verstehen | über den Arbeitsalltag schreiben | Ortsangaben machen | Abläufe beschreiben | Briefe verstehen und beantworten | Small Talk machen~Büroalltag | Ortsangaben | Bank | Medien~s und sch, st~Briefe schreiben",
+"Aufforderungen verstehen und ausdrücken | Körperteile nennen | Gespräche beim Arzt führen | Anweisungen verstehen und geben | Gesundheitstipps verstehen und geben~Körperteile | Krankheiten | Medikamente | Berufe im Krankenhaus~p und b, t und d, k und g~Wörter erschließen",
+"Wohnungsanzeigen verstehen | eine Wohnung beschreiben | die Wohnungseinrichtung planen | Gefallen und Missfallen ausdrücken | Farben nennen | über Wohnformen sprechen~Zimmer | Möbel und Geräte | Farben | Wohnformen~langes und kurzes e~mit Textbausteinen schreiben",
+"einen Tagesablauf beschreiben | über Vergangenes sprechen | Aussagen über die Jobsuche verstehen | telefonieren und nachfragen | über Jobs sprechen~Berufe und Jobs | Arbeitsorte | Studium | Bewerbungen~h~telefonieren",
+"über Kleidung sprechen | Komplimente verstehen | Gespräche beim Kleiderkauf führen | sich im Kaufhaus orientieren | nach Auskunft fragen und antworten~Kleidung | im Kaufhaus | Geschäfte~Betonung von Verben mit Präfix~Informationen auf Tafeln verstehen",
+"Vorschläge für eine Stadttour machen | einen Weg beschreiben | eine Postkarte schreiben | Reiseberichte verstehen und schreiben | das Wetter beschreiben~Urlaubsarten und Reiseziele | Sehenswürdigkeiten | Himmelsrichtungen | Wetter~k, v, w~über einen Text berichten",
+"sich vorstellen | über Vergangenes berichten | sich verabreden | Informationen auf einer Homepage verstehen | ein Restaurant vorstellen~Freizeit | Tätigkeiten | im Restaurant~ch~Wörter mit allen Sinnen lernen",
+"Berichte aus der Schulzeit verstehen | über die Schulzeit sprechen | Kommentare schreiben | über Erfahrungen sprechen | die eigene Meinung sagen | über Schultypen sprechen~Erfahrungen in der Schulzeit | Schulfächer | Schultypen~e~wichtige Redemittel auswendig lernen",
+"über Vor- und Nachteile sprechen | Vergleiche formulieren | Meinungen in Texten verstehen | die eigene Meinung äußern | über Filme sprechen~Medien | Aktivitäten mit Medien | Film~b oder w~lange Texte lesen",
+"über Gefühle sprechen | Glückwünsche ausdrücken | sich bedanken | Freude oder Bedauern ausdrücken | Blogs verstehen und schreiben~Feste | Ereignisse | Gefühle | Glückwünsche | Dank | Veranstaltungen~emotionales Sprechen~Texte strukturieren",
+"ein Vorstellungsgespräch verstehen | Gespräche bei Banken und Behörden verstehen | höflich um etwas bitten | eine Stadt beschreiben~Stadt | Bewerbungsgespräch | Bank | Behörde~freundliche Bitten~sich eine Situation vorstellen",
+"ein Gespräch am Fahrkartenschalter führen | über Freizeitangebote sprechen | Berufswünsche äußern | über einen Traumberuf schreiben | telefonieren~Tätigkeiten im Beruf | Bahnreisen | Veranstaltungen | am Telefon~siehe Kapitelseite im Kursbuch~auf Deutsch telefonieren",
+"Informationen erfragen | eine Wegbeschreibung verstehen und geben | die eigene Meinung sagen | über den Weg zur Arbeit sprechen | eine Geschichte schreiben~öffentlicher Verkehr | Verkehr in der Stadt~schwierige Wörter~eine Geschichte schreiben",
+"Lernprobleme verstehen und beschreiben | Ratschläge verstehen und geben | Informationen erfragen und antworten | ein Interview verstehen | eine kurze Präsentation halten~Lernen | Prüfungen | Präsentationen~b, d und g am Wortende~eine Präsentation vorbereiten",
+"Begeisterung, Hoffnung und Enttäuschung ausdrücken | Kommentare verstehen und schreiben | Vorschläge machen und reagieren | sich verabreden | ein Reiseziel vorstellen~Sport | Fans | Verabredungen~r oder l~schwierige Texte verstehen",
+"um einen Gefallen bitten | sich beschweren | sich entschuldigen | Ortsangaben machen | über Vergangenes berichten | über Haustiere sprechen | eine Geschichte schreiben und verbessern~Wohnen | Nachbarn | Ortsangaben | Umziehen | Tiere~Satzakzent~Texte schreiben",
+"Wünsche äußern | Ratschläge geben | gemeinsam etwas planen | Texte erschließen | über Sprichwörter sprechen~Zeit | Freizeit | Wünsche | Pläne~Satzakzent~Wörter erschließen",
+"einen Festivalbesuch planen | über Musik sprechen | einen Musiker oder eine Band vorstellen | über ein Bild sprechen | ein Bild beschreiben~Musik | Bildbeschreibung~Rückfragen~ein Bild beschreiben"];
+var S={done:{},moved:{},notes:{},sc:{},mist:[]},back=null;
+try{var raw=localStorage.getItem("de-study2");if(raw)S=Object.assign(S,JSON.parse(raw));else{var old=JSON.parse(localStorage.getItem("de-study")||"null"),M={0:0,1:1,2:3,3:2,4:4,5:5};if(old&&old.done){Object.keys(old.done).forEach(function(k){var p=k.split("#");if(M[p[1]]!=null)S.done[p[0]+"#"+M[p[1]]]=1});save()}}}catch(e){}
+function save(){try{localStorage.setItem("de-study2",JSON.stringify(S))}catch(e){}}
+function ds(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pd(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function idx(s){return Math.round((pd(s)-START)/864e5)}
+function dateOf(i){var d=new Date(START);d.setDate(d.getDate()+i);return ds(d)}
+function fmt(s,o){return pd(s).toLocaleDateString("en-GB",o||{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function short(s){return fmt(s,{day:"numeric",month:"long"})}
+var TODAY=ds(new Date());
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function plan(s){var i=idx(s);if(i<0||i>=N)return null;var sl=SL[i],c=sl.c,ch=CH[c],t=sl.t,tp=ch[1],g=ch[2],sk=SK[i%4],n=c+1,a1=c<12;
+var title=t=="rev"?"Weekly consolidation":t=="fin"?"Goethe exam preparation":ch[0];
+var D={learn:["Start with 10–15 new words. For each, record the article, plural, verb forms and one example sentence.","Study chapter "+n+" in the Kursbuch. Topic: "+tp+".","Complete the Arbeitsbuch exercises that match today’s Kursbuch pages.","Learn the grammar: "+g+". Write three example sentences.","Listen to the chapter audio, then repeat each line aloud.","Do one "+sk+" task from the official Goethe practice materials.","Close the book and recall today’s words and rules from memory."],
+prac:["Revisit yesterday’s words with spaced repetition, then add new ones.","Re-read the chapter and write a short text about: "+tp+".","Finish the remaining workbook exercises.","Extra grammar questions on: "+g+".","Do the listening and pronunciation activities. Record yourself.","Speak for one minute about: "+tp+".","Recall yesterday’s grammar and today’s words."],
+test:["Revise the chapter vocabulary.","Revise the chapter grammar: "+g+".","Review incorrect answers from earlier exercises.","Redo grammar items you got wrong.","Replay the audio and check your pronunciation.","Take the six-part chapter assessment and enter your scores. Target: 80%.","Add topics that need more practice to the Mistake bank."],
+rev:["Open the weekly sheet and review the week’s vocabulary.","Complete a cumulative grammar quiz.","Do one reading and one listening exercise.","Write a short text using this week’s topics.","Record a speaking response and listen back.","Revisit questions from your Mistake bank.","Enter your weekly quiz score. Target: 75%."],
+fin:["Revise Goethe A2 words you still miss.","Do a full Lesen section from a practice test.","Do a full Hören section from a practice test.","Do a full Schreiben section from a practice test.","Do a full Sprechen section from a practice test.","Mark your mock exam. Aim for two satisfactory full mocks before the exam.","Write down your three weakest areas."]}[t];
+var w=(t=="fin"?CH[i%24]:ch)[3].split(";").map(function(x){return x.split("=")});
+return{i:i,t:t,c:c,ci:n,l:a1?"A1":"A2",dn:(sl.d||0)+1,title:title,tp:tp,g:g,v:w,date:s,
+acts:NAMES.map(function(nm,k){return{id:s+"#"+k,k:k,title:k==5?(t=="test"?"Chapter assessment":"Goethe exam skill: "+(t=="rev"||t=="fin"?"Mistake bank":sk)):nm,min:MINS[k],d:D[k]}})}}
+function nDone(p){return p.acts.filter(function(a){return S.done[a.id]}).length}
+function allActs(){var r=[];for(var i=0;i<N;i++){var p=plan(dateOf(i));p.acts.forEach(function(a){a.p=p;r.push(a)})}return r}
+function leftovers(){return allActs().filter(function(a){return !S.done[a.id]&&a.p.date<TODAY})}
+function lab(p){return p.t=="rev"?"Weekly review":p.t=="fin"?"Goethe prep":p.l+" · Chapter "+p.ci+" · Day "+p.dn}
+var mv=pd(TODAY);mv.setDate(1);
+function go(h){if(location.hash!=="#"+h){back="#"+(location.hash.slice(1)||"calendar");location.hash=h}else render()}
+function hp(){return location.hash.slice(1)||"calendar"}
+function actRow(a,sd){var d=S.done[a.id];return '<button class="row'+(d?" done":"")+'" data-go="act-'+a.id.replace("#","-")+'"><span class="chk">'+(d?"✓":"")+'</span><span class="t">'+esc(a.title)+'<br><small>'+a.min+" min"+(sd?" · "+short(a.p.date)+" · "+lab(a.p):"")+'</small></span></button>'}
+
+function vCal(){var y=mv.getFullYear(),m=mv.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+var fi=idx(TODAY),fp=plan(TODAY)||plan(dateOf(fi<0?0:N-1)),lo=leftovers().length;
+var h='<h1>German A1 to A2, one day at a time</h1><div class="card hero'+(fp.l=="A2"?" a2":"")+'"><div><div class="mute">'+(plan(TODAY)?"Today’s lesson":fi<0?"Your course starts "+short(dateOf(0)):"Course complete")+'</div><div style="font-size:1.4rem;font-weight:800">'+lab(fp)+'</div><div>'+esc(fp.title)+' — '+nDone(fp)+'/7 activities completed</div></div><button class="btn" data-go="day-'+fp.date+'">Open study plan</button></div>';
+h+='<div class="mh"><button class="btn alt" data-m="-1" aria-label="Previous month">‹</button><h2>'+mv.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+'</h2><button class="btn alt" data-m="1" aria-label="Next month">›</button></div><div class="grid">';
+["M","T","W","T","F","S","S"].forEach(function(d){h+='<div class="dow">'+d+'</div>'});
+for(var e=0;e<off;e++)h+='<div class="cell empty"></div>';
+for(var d=1;d<=days;d++){var s=ds(new Date(y,m,d)),p=plan(s),c="cell";
+if(!p){h+='<div class="cell free"><b>'+d+'</b></div>';continue}
+if(p.l=="A2")c+=" p2";var n=nDone(p);if(n==7)c+=" done";else if(s<TODAY)c+=" missed";if(s==TODAY)c+=" today";
+h+='<button class="'+c+'" data-go="day-'+s+'"><b>'+d+(n==7?" ✓":s<TODAY?" ✕":"")+'</b><small>'+(p.t=="rev"?"Review":p.t=="fin"?"Goethe":"Ch "+p.ci)+' · '+n+'/7</small></button>'}
+h+='</div><div class="legend"><span><i class="dot" style="background:var(--ok)"></i>✓ Completed</span><span><i class="dot" style="background:var(--miss)"></i>✕ Missed</span><span><i class="dot" style="border:1px solid var(--line)"></i>Upcoming</span><span><i class="dot" style="background:var(--gold)"></i>Today</span><span><i class="dot" style="background:var(--a1)"></i>A1</span><span><i class="dot" style="background:var(--a2)"></i>A2</span></div>';
+return h+'<h2>Leftovers <span class="mute">· '+lo+' outstanding</span></h2><button class="btn alt" data-go="leftovers">Open leftovers</button>'}
+
+function vDay(s){var p=plan(s);if(!p)return '<h1>'+fmt(s)+'</h1><p class="mute">No study is planned for this day.</p><button class="btn" data-go="calendar">Back to calendar</button>';
+var n=nDone(p),tot=p.acts.reduce(function(t,a){return t+a.min},0);
+var h='<button class="btn alt" data-go="calendar">‹ Calendar</button><p><span class="tag'+(p.l=="A2"?" a2":"")+'">'+lab(p)+'</span></p><h1>'+esc(p.title)+'</h1><div class="mute">'+fmt(s)+' · '+tot+' minutes</div>';
+if(p.t=="learn"||p.t=="prac"||p.t=="test")h+='<h2>Today’s learning objectives</h2><ul><li>Topic: '+esc(p.tp)+'.</li><li>Grammar: '+esc(p.g)+'.</li><li>'+(p.t=="learn"?"Learn the chapter and its new words.":p.t=="prac"?"Practise with exercises, writing and speaking.":"Revise and test yourself with the chapter assessment.")+'</li></ul>';
+if(p.t=="rev")h+='<p><button class="btn" data-go="week-'+s+'">Open weekly sheet</button></p>';h+='<h2>Today’s checklist</h2><div class="card" style="margin-bottom:10px"><b>'+n+'/7 completed</b><div class="bar" style="margin-top:8px"><i style="width:'+n/7*100+'%"></i></div></div><div class="list">';
+p.acts.forEach(function(a){h+=actRow(a)});h+='</div>';
+var re=allActs().filter(function(a){return S.moved[a.id]===s&&!S.done[a.id]&&a.p.date!==s});
+if(re.length){h+='<h2>Rescheduled here</h2><div class="list">';re.forEach(function(a){h+=actRow(a,1)});h+='</div>'}return h}
+
+function scoreBox(a,labels,target){var v=S.sc[a.id]||[],h='<h2>Your scores</h2><div class="card">';
+labels.forEach(function(l,j){h+='<div class="sc"><label for="sc'+j+'">'+l+'</label><span><input id="sc'+j+'" type="number" min="0" max="100" data-sc="'+a.id+'" data-j="'+j+'" value="'+(v[j]==null?"":v[j])+'"> %</span></div>'});
+var f=v.filter(function(x){return x!==null&&x!==undefined&&x!==""}),avg=f.length?Math.round(f.reduce(function(t,x){return t+ +x},0)/f.length):null;
+return h+'<p style="margin:12px 0 0">'+(avg===null?'Enter your scores to see your average.':'Average: <b>'+avg+'%</b> — '+(avg>=target?'on target.':'below the '+target+'% study target. Add weak topics to the Mistake bank.'))+'</p></div>'}
+
+function vAct(id){var s=id.slice(0,10),k=+id.slice(11),p=plan(s);if(!p)return vDay(s);var a=p.acts[k],d=S.done[a.id];
+var h='<button class="btn alt" data-back="1">‹ Back</button><p class="mute" style="margin-top:14px">'+a.min+' minutes · '+short(s)+' · '+lab(p)+'</p><h1>'+esc(a.title)+'</h1><div class="card"><p style="margin:0">'+esc(a.d)+'</p></div>';
+if(p.t=="rev")h+='<p><button class="btn" data-go="week-'+s+'">Open weekly sheet</button></p>';
+if(k==0){h+='<h2>Goethe words for this chapter</h2><p class="mute">Tap a card for the English. Write the plural, verb forms and an example sentence in your notes.</p><div class="flash">';p.v.forEach(function(w){h+='<button data-fc="1" data-a="'+esc(w[0])+'" data-b="'+esc(w[1])+'">'+esc(w[0])+'</button>'});h+='</div>'}
+if(k==5&&p.t=="test")h+=scoreBox(a,["Vocabulary","Grammar","Lesen","Hören","Schreiben","Sprechen"],80);
+if(k==6&&p.t=="rev")h+=scoreBox(a,["Cumulative weekly quiz"],75);
+if(k==5&&(p.t=="rev"||p.t=="fin"))h+='<p><button class="btn alt" data-go="mistakes">Open Mistake bank</button></p>';
+h+='<h2>Your notes</h2><textarea data-note="'+a.id+'" placeholder="Notes save automatically.">'+esc(S.notes[a.id]||"")+'</textarea><h2>Activity completion</h2><button class="btn" data-done="'+a.id+'">'+(d?"Mark as not done":"Complete activity")+'</button>';return h}
+
+function vLeft(){var l=leftovers(),h='<h1>Leftovers</h1><p class="mute">'+l.length+' outstanding. Unfinished activities stay here with their original chapter. Nothing is added to your next day automatically.</p>';
+if(!l.length)return h+'<div class="card">All caught up. Missed activities will appear here.</div>';h+='<div class="list">';
+l.forEach(function(a){var m=S.moved[a.id];h+=actRow(a,1)+'<div class="mute" style="margin:-4px 0 6px 6px;font-size:.85rem">'+(m?"Rescheduled to "+short(m)+" · ":"")+'Reschedule to <input type="date" min="'+TODAY+'" data-mv="'+a.id+'" value="'+(m||"")+'" aria-label="Reschedule date"></div>'});return h+'</div>'}
+
+function vSyl(){var h='<h1>Syllabus</h1><p class="mute">Three-day cycle per chapter: learn, practise, revise and test. Every seventh day is weekly consolidation. Checkpoints: after chapters 3, 6, 9 and 12 of each level, with a full revision and four-skill assessment after chapter 12.</p>';
+var di=0;SL.forEach(function(x,i){x.date=dateOf(i)});
+CH.forEach(function(c,ci){var ds_=SL.filter(function(x){return x.t!="rev"&&x.t!="fin"&&x.c==ci}),t=0,dn=0;ds_.forEach(function(x){var p=plan(x.date);t+=7;dn+=nDone(p)});
+h+='<h2><span class="tag'+(ci>11?" a2":"")+'">'+(ci>11?"A2":"A1")+'</span> Chapter '+(ci%12+1)+': '+esc(c[0])+'</h2><div class="card"><div class="mute">'+esc(c[1])+'.<br>Grammar: '+esc(c[2])+'.</div><div class="bar" style="margin:10px 0"><i style="width:'+dn/t*100+'%"></i></div><div class="list">';
+ds_.forEach(function(x,j){h+='<button class="row" data-go="day-'+x.date+'"><span class="t">Day '+(j+1)+' · '+["Learn","Practise","Revise and test"][j]+'<br><small>'+fmt(x.date,{weekday:"short",day:"numeric",month:"short"})+'</small></span><small>'+nDone(plan(x.date))+'/7</small></button>'});h+='</div></div>'});return h}
+
+function vMist(){var h='<h1>Mistake bank</h1><p class="mute">Save grammar and vocabulary you got wrong. Revisit them on weekly consolidation days.</p><div style="display:flex;gap:8px"><input type="text" id="mi" placeholder="e.g. dative after mit: mit dem Bus" aria-label="New mistake"><button class="btn" data-addm="1">Add</button></div><div class="list" style="margin-top:14px">';
+S.mist.forEach(function(m,i){h+='<div class="row"><span class="t">'+esc(m)+'</span><button class="btn alt" data-delm="'+i+'" aria-label="Remove">Remove</button></div>'});
+return h+(S.mist.length?'':'<div class="card">Nothing saved yet.</div>')+'</div>'}
+
+function vProg(){var all=allActs(),dn=all.filter(function(a){return S.done[a.id]}).length,wk=pd(TODAY);wk.setDate(wk.getDate()-((wk.getDay()+6)%7));var ws=ds(wk),we=new Date(wk);we.setDate(we.getDate()+6);we=ds(we);
+var wa=all.filter(function(a){return a.p.date>=ws&&a.p.date<=we}),wd=wa.filter(function(a){return S.done[a.id]}).length,mins=all.filter(function(a){return S.done[a.id]}).reduce(function(t,a){return t+a.min},0);
+var h='<h1>Progress</h1><div class="two"><div class="card"><div class="big">'+dn+'/'+all.length+'</div>activities done</div><div class="card"><div class="big">'+wd+'/'+wa.length+'</div>this week</div><div class="card"><div class="big">'+Math.round(mins/60*10)/10+'</div>hours studied</div></div><h2>Chapter assessments (target 80%)</h2><div class="list">';
+var any=0;SL.forEach(function(x,i){if(x.t!="test")return;var v=(S.sc[dateOf(i)+"#5"]||[]).filter(function(y){return y!==""&&y!=null});if(!v.length)return;any=1;var avg=Math.round(v.reduce(function(t,y){return t+ +y},0)/v.length);h+='<div class="card"><b>'+(x.c<12?"A1":"A2")+' Chapter '+(x.c%12+1)+': '+esc(CH[x.c][0])+'</b> — '+avg+'%<div class="bar" style="margin-top:8px"><i style="width:'+avg+'%"></i></div></div>'});
+if(!any)h+='<div class="card">Scores appear here after you enter a chapter assessment.</div>';
+return h+'</div><h2>Mistake bank</h2><p>'+S.mist.length+' saved. <button class="btn alt" data-go="mistakes">Open</button></p><p style="margin-top:24px"><button class="btn alt" data-reset="1">Reset all progress</button></p>'}
+
+function vWeek(s){var p=plan(s),i=idx(s);if(!p||p.t!="rev")return vDay(s);var cs=[];for(var j=Math.max(0,i-6);j<i;j++){var x=SL[j];if(x.t!="rev"&&x.t!="fin"&&cs.indexOf(x.c)<0)cs.push(x.c)}
+if(!cs.length)cs=[0,1,2].map(function(k){return (i*3+k)%24});
+var h='<button class="btn alt" data-go="day-'+s+'">‹ Back to '+short(s)+'</button><h1>Weekly sheet</h1><div class="mute">Week '+(Math.floor(i/7)+1)+' · '+short(dateOf(Math.max(0,i-6)))+' to '+short(s)+'. Built from your Netzwerk neu Kursbücher and the Goethe word lists.</div>',G=[],W=[],pls=[];
+cs.forEach(function(c){var b=BK[c].split("~"),sp=c<12?"A1":"A2",k=c%12;
+h+='<h2><span class="tag'+(c>11?" a2":"")+'">'+sp+'</span> Chapter '+(k+1)+': '+esc(CH[c][0])+'</h2><div class="card"><p class="mute" style="margin-top:0">Netzwerk neu '+sp+' Kursbuch, from page '+PG[k]+'</p><b>Das können Sie</b><ul>'+b[0].split("|").map(function(x){return '<li>'+esc(x.trim())+'</li>'}).join("")+'</ul><p><b>Wortschatz:</b> '+esc(b[1])+'<br><b>Grammatik:</b> '+esc(CH[c][2])+'<br><b>Aussprache:</b> '+esc(b[2])+'<br><b>Strategie:</b> '+esc(b[3])+'</p><p style="margin-bottom:0"><b>Goethe words:</b> '+esc(CH[c][3].split(";").map(function(w){return w.split("=")[0]}).join(" · "))+'</p></div>';
+G.push(CH[c][2]);W.push(b[0].split("|")[0].trim());if(k%3==2)pls.push('<div class="card" style="margin-top:10px">Also do <b>Plattform '+((k-2)/3+1)+': wiederholen und trainieren</b> in the '+sp+' Kursbuch (page '+PL[(k-2)/3]+'), the book’s own revision pages.</div>')});
+h+='<h2>This week’s tasks</h2><div class="card"><ol><li><b>Vocabulary.</b> Go through the Goethe words above, then cover the German and recall each meaning aloud.</li><li><b>Cumulative grammar quiz.</b> Write one correct sentence for each: '+esc(G.join("; "))+'.</li><li><b>Reading and listening.</b> Redo one reading text and one audio task from the Kursbuch chapters above.</li><li><b>Writing (50–80 words).</b> Combine these goals: '+esc(W.join("; "))+'.</li><li><b>Speaking.</b> Record one minute on the same goals and listen back for the Aussprache points.</li><li><b>Mistake bank.</b> Redo saved items, then add anything new.</li></ol></div>'+pls.join("")+'<p><button class="btn alt" data-go="mistakes">Open Mistake bank</button></p>';return h}
+function render(){var r=hp(),h,tab=r.indexOf("leftovers")==0?"leftovers":["syllabus","mistakes","progress"].indexOf(r)>=0?r:"calendar";
+document.getElementById("nav").innerHTML=[["calendar","Calendar"],["leftovers","Leftovers ("+leftovers().length+")"],["syllabus","Syllabus"],["mistakes","Mistake bank"],["progress","Progress"]].map(function(t){return '<button data-go="'+t[0]+'"'+(t[0]==tab?' class="on"':"")+'>'+t[1]+'</button>'}).join("");
+if(r.indexOf("day-")==0)h=vDay(r.slice(4));else if(r.indexOf("act-")==0)h=vAct(r.slice(4).replace(/^(\d{4}-\d\d-\d\d)-/,"$1#"));
+else if(r.indexOf("week-")==0)h=vWeek(r.slice(5));else if(r=="leftovers")h=vLeft();else if(r=="syllabus")h=vSyl();else if(r=="mistakes")h=vMist();else if(r=="progress")h=vProg();else h=vCal();
+document.getElementById("app").innerHTML=h}
+
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var D=t.dataset;
+if(D.go){go(D.go);window.scrollTo(0,0)}
+else if(D.m){mv=new Date(mv.getFullYear(),mv.getMonth()+ +D.m,1);render()}
+else if(D.fc){var f=t.classList.toggle("flip");t.textContent=f?D.b:D.a}
+else if(D.done){var id=D.done;if(S.done[id])delete S.done[id];else S.done[id]=1;save();var b=back&&back!==location.hash?back:"#day-"+id.slice(0,10);location.hash=b.slice(1);window.scrollTo(0,0)}
+else if(D.back){var b2=back&&back.indexOf("#act-")!==0?back:"#day-"+hp().slice(4,14);location.hash=b2.slice(1)}
+else if(D.addm){var i=document.getElementById("mi");if(i.value.trim()){S.mist.unshift(i.value.trim());save();render()}}
+else if(D.delm){S.mist.splice(+D.delm,1);save();render()}
+else if(D.reset){if(D.sure){S={done:{},moved:{},notes:{},sc:{},mist:[]};save();render()}else{D.sure=1;t.textContent="Tap again to erase all progress"}}});
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset.note){S.notes[t.dataset.note]=t.value;save()}
+else if(t.dataset.sc){var a=S.sc[t.dataset.sc]||[];a[+t.dataset.j]=t.value===""?null:Math.max(0,Math.min(100,+t.value));S.sc[t.dataset.sc]=a;save()}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.mv){if(t.value)S.moved[t.dataset.mv]=t.value;else delete S.moved[t.dataset.mv];save();render()}else if(t.dataset.sc)render()});
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body>
+</html>
